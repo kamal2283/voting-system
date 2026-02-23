@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Voting Panel</title>
+  </head>
+  <body>
+    <h2>User Voting Panel</h2>
+    <p>Welcome, <strong th:text="${username}"></strong></p>
+
+    <p th:if="${message}" th:text="${message}" style="color: green"></p>
+
+    <p>
+      Election Status:
+      <strong th:text="${electionActive} ? 'Active' : 'Stopped'"></strong>
+    </p>
+    <p>
+      Your Vote Status:
+      <strong
+        th:text="${hasVoted} ? 'Already Voted' : 'Not Voted Yet'"
+      ></strong>
+    </p>
+
+    <h3>Candidate List</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Party</th>
+          <th>Description</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="candidate : ${candidates}">
+          <td th:text="${candidate.name}"></td>
+          <td th:text="${candidate.party}"></td>
+          <td th:text="${candidate.description}"></td>
+          <td>
+            <form th:action="@{/user/vote}" method="post">
+              <input
+                type="hidden"
+                name="candidateId"
+                th:value="${candidate.id}"
+              />
+              <button
+                type="submit"
+                th:disabled="${!electionActive or hasVoted}"
+              >
+                Vote
+              </button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form th:action="@{/user/logout}" method="post" style="margin-top: 16px">
+      <button type="submit">Logout</button>
+    </form>
+  </body>
+</html>

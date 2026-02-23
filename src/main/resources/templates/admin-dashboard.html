@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+<h2>Admin Dashboard</h2>
+
+<p th:if="${message}" th:text="${message}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<h3>Election Control</h3>
+<p>
+    Current Status:
+    <strong th:text="${electionActive} ? 'Active' : 'Stopped'"></strong>
+</p>
+<form th:action="@{/admin/election/start}" method="post" style="display: inline;">
+    <button type="submit" th:disabled="${electionActive}">Start Election</button>
+</form>
+<form th:action="@{/admin/election/stop}" method="post" style="display: inline;">
+    <button type="submit" th:disabled="${!electionActive}">Stop Election</button>
+</form>
+
+<h3>Add Candidate</h3>
+<form th:action="@{/admin/candidates/add}" method="post">
+    <div>
+        <label>Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Party:</label>
+        <input type="text" name="party" required>
+    </div>
+    <div>
+        <label>Description:</label>
+        <input type="text" name="description">
+    </div>
+    <button type="submit">Add Candidate</button>
+</form>
+
+<h3>Candidate Management (Edit/Delete)</h3>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Party</th>
+        <th>Description</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="candidate : ${candidates}">
+        <td>
+            <form th:action="@{/admin/candidates/edit/{id}(id=${candidate.id})}" method="post">
+                <input type="text" name="name" th:value="${candidate.name}" required>
+        </td>
+        <td>
+                <input type="text" name="party" th:value="${candidate.party}" required>
+        </td>
+        <td>
+                <input type="text" name="description" th:value="${candidate.description}">
+        </td>
+        <td>
+                <button type="submit">Save</button>
+            </form>
+        </td>
+        <td>
+            <form th:action="@{/admin/candidates/delete/{id}(id=${candidate.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Results</h3>
+<p>Total Votes: <strong th:text="${totalVotes}"></strong></p>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Candidate</th>
+        <th>Party</th>
+        <th>Votes</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="result : ${results}">
+        <td th:text="${result.name}"></td>
+        <td th:text="${result.party}"></td>
+        <td th:text="${result.voteCount}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(results)}">
+        <td colspan="3">No votes yet.</td>
+    </tr>
+    </tbody>
+</table>
+
+<form th:action="@{/admin/logout}" method="post" style="margin-top: 16px;">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>

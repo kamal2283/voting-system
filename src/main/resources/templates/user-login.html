@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Login</title>
+  </head>
+  <body>
+    <h2>User Login</h2>
+
+    <p th:if="${message}" th:text="${message}" style="color: green"></p>
+    <p th:if="${error}" th:text="${error}" style="color: red"></p>
+
+    <form th:action="@{/user/login}" method="post">
+      <div>
+        <label>Username:</label>
+        <input type="text" name="username" required />
+      </div>
+      <div>
+        <label>Password:</label>
+        <input type="password" name="password" required />
+      </div>
+      <button type="submit">Login</button>
+    </form>
+
+    <p>New user? <a th:href="@{/user/register}">Register</a></p>
+    <p><a th:href="@{/admin/login}">Admin Login</a></p>
+  </body>
+</html>
